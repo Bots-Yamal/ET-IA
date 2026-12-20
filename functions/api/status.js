@@ -15,15 +15,3 @@ export async function onRequestGet({ env }) {
     }
   });
 }
-
-export async function onRequest({ request }) {
-  if (request.method !== "GET") {
-    return new Response(
-      JSON.stringify({ error: "Método no permitido." }),
-      {
-        status: 405,
-        headers: { "Content-Type": "application/json" }
-      }
-    );
-  }
-}
