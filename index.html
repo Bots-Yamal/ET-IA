@@ -3,330 +3,309 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090a10">
-<title>ET AI — Tu inteligencia artificial</title>
+<title>ET AI</title>
 
 <style>
-:root {
-  --bg: #090a10;
-  --panel: #11131d;
-  --panel2: #171a27;
-  --text: #f5f5fa;
-  --muted: #85899d;
-  --accent: #9274ff;
-  --border: rgba(255,255,255,.08);
+:root{
+  --bg:#090a10;
+  --sidebar:#0e1019;
+  --panel:#151724;
+  --panel2:#202333;
+  --text:#f5f5fa;
+  --muted:#9699ad;
+  --accent:#9274ff;
+  --border:rgba(255,255,255,.09);
 }
 
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+  margin:0;height:100dvh;overflow:hidden;
+  background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+
+.app{display:flex;height:100dvh}
+
+.sidebar{
+  width:270px;flex-shrink:0;
+  background:var(--sidebar);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  padding:18px 13px;gap:15px;z-index:5;
+}
+.logo{
+  display:flex;align-items:center;gap:11px;
+  font-size:21px;font-weight:850;padding:5px;
+}
+.logo-icon{
+  width:39px;height:39px;border-radius:13px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--accent),#6043c9);
+  font-size:20px;
+}
+.new-chat,.side-button{
+  background:var(--panel2);color:var(--text);
+  border:1px solid var(--border);
+  border-radius:11px;padding:12px;text-align:left;
+}
+.side-button{
+  background:transparent;color:var(--muted);
+  padding:10px;
+}
+.side-button:hover,.side-button.active{
+  background:var(--panel2);color:var(--text);
+}
+.section-title{
+  color:var(--muted);font-size:10px;
+  letter-spacing:1.4px;font-weight:800;
+  margin:5px 7px;
+}
+.personality-list{
+  display:grid;grid-template-columns:1fr 1fr;gap:6px;
+}
+.personality{
+  border:1px solid transparent;background:transparent;
+  color:var(--muted);padding:10px 7px;
+  border-radius:9px;text-align:left;font-size:12px;
+}
+.personality.active{
+  background:color-mix(in srgb,var(--accent) 18%,transparent);
+  border-color:color-mix(in srgb,var(--accent) 45%,transparent);
+  color:white;
+}
+.history-list{overflow-y:auto;min-height:50px;flex:1}
+.history-row{display:flex;align-items:center}
+.history-item{
+  display:flex;align-items:center;width:100%;
+  padding:10px;border:0;background:transparent;
+  color:var(--muted);text-align:left;
+  border-radius:9px;font-size:12px;
+}
+.history-item span{
+  overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;flex:1;
+}
+.history-item.active,.history-item:hover{
+  background:var(--panel2);color:white;
+}
+.delete-chat{
+  border:0;color:var(--muted);
+  background:transparent;padding:6px;
+}
+.search-box{
+  width:100%;background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:9px;padding:10px;color:var(--text);
+}
+.sidebar-bottom{
+  border-top:1px solid var(--border);
+  padding-top:12px;display:grid;gap:6px;
 }
 
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  height: 100dvh;
-  overflow: hidden;
+.main{min-width:0;flex:1;display:flex;flex-direction:column}
+.topbar{
+  height:62px;flex-shrink:0;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;
+  justify-content:space-between;padding:0 22px;gap:12px;
+}
+.top-left,.top-right{display:flex;align-items:center;gap:12px}
+.top-title{font-weight:750}
+.status{
+  color:var(--muted);font-size:12px;
+  display:flex;align-items:center;gap:7px;
+}
+.dot{width:8px;height:8px;border-radius:50%;background:#50d69a}
+.icon-button{
+  background:var(--panel2);color:var(--text);
+  border:1px solid var(--border);
+  border-radius:10px;padding:9px 11px;
+}
+.mobile-menu,.mobile-brand{display:none}
+
+.chat{flex:1;overflow-y:auto;padding:30px 18px}
+.chat-inner{
+  max-width:780px;margin:auto;
+  display:flex;flex-direction:column;gap:18px;
+}
+.welcome{
+  text-align:center;margin:auto;padding:40px 10px;
+}
+.welcome-icon{
+  width:76px;height:76px;border-radius:25px;
+  display:grid;place-items:center;margin:0 auto 22px;
+  background:linear-gradient(135deg,var(--accent),#6043c9);
+  font-size:32px;
+  box-shadow:0 12px 50px color-mix(in srgb,var(--accent) 25%,transparent);
+}
+.welcome h1{
+  font-size:clamp(27px,5vw,40px);
+  letter-spacing:-1.5px;margin:0 0 10px;
+}
+.welcome p{color:var(--muted);font-size:14px}
+.suggestions{
+  display:flex;flex-wrap:wrap;
+  justify-content:center;gap:8px;margin-top:25px;
+}
+.suggestion{
+  background:var(--panel);border:1px solid var(--border);
+  color:var(--text);padding:10px 13px;
+  border-radius:12px;font-size:12px;
 }
 
-button, textarea {
-  font: inherit;
+/* Conversación: usuario derecha, ET AI izquierda */
+.message{
+  display:flex;width:100%;margin:5px 0 17px;
+  animation:appear .2s ease;
+}
+.message.user{justify-content:flex-end}
+.message.assistant{justify-content:flex-start}
+.avatar{display:none!important}
+.message-content{
+  max-width:85%;min-width:0;
+  padding:13px 17px;border-radius:17px;
+  line-height:1.75;font-size:14px;
+  overflow-wrap:anywhere;white-space:pre-wrap;
+}
+.message.user .message-content{
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-bottom-right-radius:5px;
+}
+.message.assistant .message-content{
+  background:transparent;border:0;
+  padding-left:3px;padding-right:3px;
+}
+.message-name{display:none}
+.message-actions{
+  display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;
+}
+.message-actions button{
+  border:1px solid var(--border);
+  background:var(--panel);color:var(--muted);
+  border-radius:8px;padding:6px 9px;font-size:11px;
+}
+.message-actions button:hover{
+  color:var(--text);border-color:var(--accent);
+}
+@keyframes appear{
+  from{opacity:0;transform:translateY(7px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.thinking{
+  display:flex;align-items:center;gap:9px;
+  color:var(--muted);font-size:13px;
+}
+.thinking-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--accent);
+  animation:pulse 1s infinite alternate;
+}
+@keyframes pulse{
+  from{opacity:.3;transform:scale(.7)}
+  to{opacity:1;transform:scale(1.2)}
 }
 
-.app {
-  height: 100dvh;
-  display: flex;
+.composer-area{padding:12px 18px 20px}
+.composer{
+  max-width:780px;margin:auto;
+  border:1px solid var(--border);
+  background:var(--panel);
+  border-radius:18px;padding:12px;
+}
+.composer textarea{
+  display:block;width:100%;min-height:50px;
+  max-height:140px;resize:none;
+  background:transparent;border:0;outline:0;
+  color:var(--text);padding:8px;font-size:14px;
+}
+.composer-bottom{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:8px;
+}
+.tools{display:flex;align-items:center;gap:5px}
+.tool-button{
+  border:1px solid var(--border);
+  background:var(--panel2);color:var(--muted);
+  border-radius:9px;padding:9px 11px;
+}
+.tool-button.active{color:var(--accent);border-color:var(--accent)}
+.send{
+  width:41px;height:41px;border:0;
+  border-radius:12px;background:var(--accent);
+  color:white;font-size:21px;
+}
+.send:disabled{opacity:.5}
+.hint{color:var(--muted);font-size:10px}
+.attachment-preview{
+  display:flex;gap:8px;overflow-x:auto;padding:5px;
+}
+.attachment-preview img{
+  width:65px;height:65px;object-fit:cover;border-radius:9px;
 }
 
-.sidebar {
-  width: 250px;
-  background: #0d0f17;
-  border-right: 1px solid var(--border);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+.settings{
+  position:fixed;inset:0;background:#0009;
+  display:none;align-items:center;justify-content:center;
+  z-index:20;padding:18px;
+}
+.settings.open{display:flex}
+.settings-card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:18px;width:min(100%,420px);padding:20px;
+}
+.settings-card h2{margin-top:0}
+.settings-card label{
+  display:block;margin:15px 0 7px;
+  font-size:13px;color:var(--muted);
+}
+.settings-card input,.settings-card textarea{
+  width:100%;background:var(--bg);
+  border:1px solid var(--border);color:var(--text);
+  padding:11px;border-radius:9px;
+}
+.settings-card textarea{resize:vertical;min-height:75px}
+.settings-actions{
+  display:flex;justify-content:flex-end;
+  gap:8px;margin-top:15px;
+}
+.primary,.secondary{
+  border-radius:9px;padding:10px 15px;
+}
+.primary{border:0;background:var(--accent);color:white}
+.secondary{
+  border:1px solid var(--border);
+  background:var(--panel2);color:var(--text);
 }
 
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  font-size: 21px;
-  font-weight: 800;
-  letter-spacing: -.7px;
+body.light{
+  --bg:#f4f5fa;--sidebar:#fff;--panel:#fff;
+  --panel2:#eceef5;--text:#202235;
+  --muted:#73778c;--border:rgba(20,20,40,.12);
 }
 
-.logo-icon {
-  width: 39px;
-  height: 39px;
-  border-radius: 13px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg,#aa8cff,#6544dc);
-  font-size: 19px;
-  box-shadow: 0 5px 25px #8060ff35;
-}
-
-.new-chat {
-  border: 1px solid var(--border);
-  color: white;
-  background: var(--panel2);
-  padding: 13px;
-  border-radius: 12px;
-  cursor: pointer;
-  text-align: left;
-}
-
-.side-label {
-  font-size: 11px;
-  color: var(--muted);
-  letter-spacing: 1.4px;
-  font-weight: 700;
-}
-
-.personality-list {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.personality {
-  background: transparent;
-  border: 1px solid transparent;
-  color: #c5c7d5;
-  padding: 11px;
-  border-radius: 10px;
-  text-align: left;
-  cursor: pointer;
-}
-
-.personality.active {
-  background: #9274ff19;
-  border-color: #9274ff55;
-  color: white;
-}
-
-.side-bottom {
-  margin-top: auto;
-  border-top: 1px solid var(--border);
-  padding-top: 16px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.main {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.topbar {
-  height: 66px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 24px;
-}
-
-.top-title {
-  font-weight: 700;
-}
-
-.status {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: #a6a9ba;
-  font-size: 12px;
-}
-
-.dot {
-  width: 7px;
-  height: 7px;
-  background: #57d69a;
-  border-radius: 50%;
-}
-
-.chat {
-  flex: 1;
-  overflow-y: auto;
-  padding: 30px 18px 20px;
-}
-
-.chat-inner {
-  max-width: 760px;
-  margin: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-
-.welcome {
-  text-align: center;
-  margin: auto 0;
-  padding: 35px 10px;
-}
-
-.welcome-icon {
-  width: 70px;
-  height: 70px;
-  border-radius: 23px;
-  background: linear-gradient(135deg,#aa8cff,#6544dc);
-  display: grid;
-  place-items: center;
-  font-size: 31px;
-  margin: 0 auto 22px;
-  box-shadow: 0 10px 50px #9274ff35;
-}
-
-.welcome h1 {
-  font-size: clamp(27px,5vw,38px);
-  margin: 0 0 10px;
-  letter-spacing: -1.5px;
-}
-
-.welcome p {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.message {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  animation: appear .2s ease;
-}
-
-@keyframes appear {
-  from {opacity:0; transform:translateY(7px)}
-  to {opacity:1; transform:translateY(0)}
-}
-
-.avatar {
-  flex-shrink: 0;
-  width: 34px;
-  height: 34px;
-  border-radius: 11px;
-  background: var(--panel2);
-  display: grid;
-  place-items: center;
-  font-size: 14px;
-}
-
-.message.user .avatar {
-  background: #29213f;
-}
-
-.message-content {
-  min-width: 0;
-  padding-top: 6px;
-  line-height: 1.7;
-  font-size: 14px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.message-name {
-  display: block;
-  font-weight: 700;
-  font-size: 12px;
-  margin-bottom: 5px;
-  color: #c3b2ff;
-}
-
-.message.user .message-name {
-  color: #b7bdcf;
-}
-
-.composer-area {
-  padding: 12px 18px 20px;
-}
-
-.composer {
-  max-width: 760px;
-  margin: auto;
-  background: var(--panel);
-  border: 1px solid #292c3d;
-  border-radius: 17px;
-  padding: 12px;
-  box-shadow: 0 12px 50px #0005;
-}
-
-.composer textarea {
-  width: 100%;
-  background: transparent;
-  border: none;
-  outline: none;
-  color: white;
-  resize: none;
-  min-height: 48px;
-  max-height: 130px;
-  padding: 7px;
-  font-size: 14px;
-}
-
-.composer-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.hint {
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.send {
-  border: 0;
-  border-radius: 11px;
-  background: var(--accent);
-  color: white;
-  width: 39px;
-  height: 39px;
-  font-size: 18px;
-  cursor: pointer;
-}
-
-.send:disabled {
-  opacity: .5;
-}
-
-.mobile-logo {
-  display: none;
-}
-
-.typing {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-@media(max-width:700px) {
-  .sidebar {
-    display: none;
+@media(max-width:700px){
+  .sidebar{
+    position:fixed;top:0;bottom:0;left:0;
+    transform:translateX(-105%);
+    transition:transform .2s ease;width:280px;
+    box-shadow:15px 0 50px #0007;
   }
-
-  .mobile-logo {
-    display: block;
-    font-weight: 800;
-  }
-
-  .topbar {
-    height: 58px;
-    padding: 0 16px;
-  }
-
-  .chat {
-    padding: 20px 15px;
-  }
-
-  .composer-area {
-    padding: 10px 12px max(12px, env(safe-area-inset-bottom));
-  }
+  .sidebar.open{transform:translateX(0)}
+  .mobile-menu,.mobile-brand{display:block}
+  .mobile-brand{font-weight:850}
+  .topbar{height:59px;padding:0 12px}
+  .status{font-size:10px}
+  .chat{padding:20px 13px}
+  .composer-area{padding:8px 11px max(12px,env(safe-area-inset-bottom))}
+  .hint{display:none}
+  .welcome{padding:30px 5px}
+  .top-title{font-size:12px}
+  .message-content{max-width:92%}
 }
 </style>
 </head>
@@ -334,238 +313,613 @@ button, textarea {
 <body>
 <div class="app">
 
-  <aside class="sidebar">
-    <div class="logo">
-      <div class="logo-icon">✦</div>
-      ET AI
-    </div>
+<aside class="sidebar" id="sidebar">
+  <div class="logo">
+    <div class="logo-icon">✦</div> ET AI
+  </div>
 
-    <button class="new-chat" id="newChat">＋ Nueva conversación</button>
+  <button class="new-chat" id="newChat">＋ Nueva conversación</button>
+  <input class="search-box" id="searchChats" placeholder="⌕ Buscar conversaciones...">
 
-    <div class="side-label">PERSONALIDADES</div>
-
-    <div class="personality-list">
+  <div>
+    <div class="section-title">PERSONALIDADES</div>
+    <div class="personality-list" id="personalityList">
       <button class="personality active" data-mode="normal">◉ Normal</button>
       <button class="personality" data-mode="gracioso">✧ Gracioso</button>
       <button class="personality" data-mode="amigable">♡ Amigable</button>
       <button class="personality" data-mode="creativa">✦ Creativa</button>
       <button class="personality" data-mode="loco">⚡ Loco</button>
       <button class="personality" data-mode="kawai">♡ Kawai</button>
+      <button class="personality" data-mode="profesional">▣ Profesional</button>
+      <button class="personality" data-mode="experto">✧ Experto</button>
+      <button class="personality" data-mode="sarcastico">◈ Sarcástico</button>
+      <button class="personality" data-mode="filosofo">☯ Filósofo</button>
+      <button class="personality" data-mode="profesor">▤ Profesor</button>
+      <button class="personality" data-mode="traductor">文 Traductor</button>
     </div>
+  </div>
 
-    <div class="side-bottom">
-      ET AI V1.0<br>
-      Inteligencia artificial impulsada por Gemini.
+  <div class="section-title">CONVERSACIONES</div>
+  <div class="history-list" id="historyList"></div>
+
+  <div class="sidebar-bottom">
+    <button class="side-button" id="settingsButton">⚙ Configuración</button>
+    <button class="side-button" id="memoryButton">🧠 Memoria</button>
+    <button class="side-button" id="themeButton">☼ Cambiar tema</button>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="top-left">
+      <button class="icon-button mobile-menu" id="menuButton">☰</button>
+      <span class="mobile-brand">✦ ET AI</span>
+      <span class="top-title" id="modeTitle">Modo Normal</span>
     </div>
-  </aside>
-
-  <main class="main">
-    <header class="topbar">
-      <div class="mobile-logo">✦ ET AI</div>
-      <div class="top-title" id="modeTitle">Modo Normal</div>
+    <div class="top-right">
       <div class="status">
         <span class="dot"></span>
         <span id="statusText">Conectando...</span>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <section class="chat" id="chat">
-      <div class="chat-inner" id="chatInner">
-
-        <div class="welcome" id="welcome">
-          <div class="welcome-icon">✦</div>
-          <h1>¿En qué puedo ayudarte?</h1>
-          <p>Soy ET AI. Tu inteligencia artificial, a tu manera.</p>
-        </div>
-
-      </div>
-    </section>
-
-    <div class="composer-area">
-      <div class="composer">
-        <textarea id="input" placeholder="Preguntale algo a ET AI..." rows="2"></textarea>
-
-        <div class="composer-bottom">
-          <span class="hint">Enter para enviar · Shift + Enter para saltar línea</span>
-          <button class="send" id="send">↑</button>
+  <section class="chat" id="chat">
+    <div class="chat-inner" id="chatInner">
+      <div class="welcome" id="welcome">
+        <div class="welcome-icon">✦</div>
+        <h1>¿En qué puedo ayudarte?</h1>
+        <p>Soy ET AI. Tu inteligencia artificial, a tu manera.</p>
+        <div class="suggestions">
+          <button class="suggestion">💡 Dame ideas creativas</button>
+          <button class="suggestion">📚 Ayudame a aprender algo</button>
+          <button class="suggestion">✍️ Ayudame a escribir</button>
         </div>
       </div>
     </div>
-  </main>
+  </section>
+
+  <div class="composer-area">
+    <div class="composer">
+      <div class="attachment-preview" id="attachmentPreview"></div>
+      <textarea id="input" rows="2" placeholder="Preguntale algo a ET AI..."></textarea>
+      <div class="composer-bottom">
+        <div class="tools">
+          <button class="tool-button" id="attachButton" title="Adjuntar imagen">＋</button>
+          <input type="file" id="imageInput" accept="image/*" multiple hidden>
+          <button class="tool-button" id="webButton" title="Modo búsqueda web">🌐</button>
+          <button class="tool-button" id="voiceButton" title="Dictar por voz">🎙</button>
+          <span class="hint">Enter para enviar</span>
+        </div>
+        <button class="send" id="send">↑</button>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+
+<div class="settings" id="settings">
+  <div class="settings-card">
+    <h2>Configuración</h2>
+    <label for="accentColor">Color de ET AI</label>
+    <input type="color" id="accentColor" value="#9274ff">
+    <label for="memoryText">Memoria local</label>
+    <textarea id="memoryText" placeholder="Información que querés que ET AI tenga presente..."></textarea>
+    <div class="settings-actions">
+      <button class="secondary" id="closeSettings">Cerrar</button>
+      <button class="primary" id="saveSettings">Guardar</button>
+    </div>
+  </div>
 </div>
 
 <script>
-const input = document.getElementById("input");
-const send = document.getElementById("send");
-const chat = document.getElementById("chat");
-const chatInner = document.getElementById("chatInner");
-const welcome = document.getElementById("welcome");
-const statusText = document.getElementById("statusText");
-const modeTitle = document.getElementById("modeTitle");
+const $ = id => document.getElementById(id);
+const input = $("input");
+const send = $("send");
+const chat = $("chat");
+const chatInner = $("chatInner");
 
-let personality = "normal";
-let history = [];
-let busy = false;
-
-const names = {
-  normal: "Normal",
-  gracioso: "Gracioso",
-  amigable: "Amigable",
-  creativa: "Creativa",
-  loco: "Loco",
-  kawai: "Kawai"
+const PERSONALITIES = {
+  normal:"Normal",
+  gracioso:"Gracioso",
+  amigable:"Amigable",
+  creativa:"Creativa",
+  loco:"Loco",
+  kawai:"Kawai",
+  profesional:"Profesional",
+  experto:"Experto",
+  sarcastico:"Sarcástico",
+  filosofo:"Filósofo",
+  profesor:"Profesor",
+  traductor:"Traductor"
 };
 
-async function checkStatus() {
-  try {
-    const response = await fetch("/api/status");
-    if (!response.ok) throw new Error();
+const THINKING = {
+  normal:"Pensando...",
+  gracioso:"Preparando algo ingenioso...",
+  amigable:"Pensando cómo ayudarte...",
+  creativa:"Explorando ideas...",
+  loco:"Activando el caos creativo...",
+  kawai:"Pensando con dulzura...",
+  profesional:"Analizando la solicitud...",
+  experto:"Examinando los detalles...",
+  sarcastico:"Preparando una respuesta...",
+  filosofo:"Reflexionando...",
+  profesor:"Organizando la explicación...",
+  traductor:"Analizando el texto..."
+};
 
-    statusText.textContent = "Sistema disponible";
-  } catch {
-    statusText.textContent = "Servidor desconectado";
+const COMMANDS = {
+  "/normal":"normal",
+  "/gracioso":"gracioso",
+  "/amigable":"amigable",
+  "/creariva":"creativa",
+  "/creativa":"creativa",
+  "/loco":"loco",
+  "/kawai":"kawai",
+  "/profesional":"profesional",
+  "/experto":"experto",
+  "/sarcastico":"sarcastico",
+  "/filosofo":"filosofo",
+  "/profesor":"profesor",
+  "/traductor":"traductor"
+};
+
+let personality="normal";
+let conversations=JSON.parse(localStorage.getItem("et_conversations")||"[]");
+let currentId=null;
+let history=[];
+let busy=false;
+let lastUserMessage="";
+let memory=localStorage.getItem("et_memory")||"";
+let attachments=[];
+let webMode=false;
+
+function saveConversations(){
+  localStorage.setItem("et_conversations",JSON.stringify(conversations));
+}
+
+function saveCurrent(){
+  if(!currentId||!history.length)return;
+  const c=conversations.find(x=>x.id===currentId);
+  if(!c)return;
+  c.history=history;
+  c.personality=personality;
+  c.updated=Date.now();
+  saveConversations();
+  renderConversations();
+}
+
+function createWelcome(){
+  const el=document.createElement("div");
+  el.className="welcome";
+  el.id="welcome";
+
+  const icon=document.createElement("div");
+  icon.className="welcome-icon";
+  icon.textContent="✦";
+
+  const title=document.createElement("h1");
+  title.textContent="¿En qué puedo ayudarte?";
+
+  const desc=document.createElement("p");
+  desc.textContent="Soy ET AI. Tu inteligencia artificial, a tu manera.";
+
+  const suggestions=document.createElement("div");
+  suggestions.className="suggestions";
+
+  ["💡 Dame ideas creativas","📚 Ayudame a aprender algo","✍️ Ayudame a escribir"].forEach(t=>{
+    const b=document.createElement("button");
+    b.className="suggestion";
+    b.textContent=t;
+    b.onclick=()=>{
+      input.value=t.replace(/^.{2}\s/,"");
+      sendMessage();
+    };
+    suggestions.appendChild(b);
+  });
+
+  el.append(icon,title,desc,suggestions);
+  return el;
+}
+
+function newChat(){
+  currentId=null;
+  history=[];
+  lastUserMessage="";
+  chatInner.innerHTML="";
+  chatInner.appendChild(createWelcome());
+  renderConversations();
+  $("sidebar").classList.remove("open");
+}
+
+function createConversation(){
+  const c={
+    id:Date.now().toString(),
+    title:"Nueva conversación",
+    history:[],
+    personality,
+    updated:Date.now()
+  };
+  conversations.unshift(c);
+  currentId=c.id;
+  saveConversations();
+  return c;
+}
+
+function renderConversations(){
+  const list=$("historyList");
+  const search=$("searchChats").value.toLowerCase();
+  list.innerHTML="";
+
+  conversations.filter(c=>c.title.toLowerCase().includes(search)).forEach(c=>{
+    const row=document.createElement("div");
+    row.className="history-row";
+
+    const button=document.createElement("button");
+    button.className="history-item"+(c.id===currentId?" active":"");
+
+    const label=document.createElement("span");
+    label.textContent=c.title;
+    button.appendChild(label);
+    button.onclick=()=>openConversation(c.id);
+
+    const remove=document.createElement("button");
+    remove.className="delete-chat";
+    remove.textContent="×";
+    remove.title="Eliminar conversación";
+    remove.onclick=e=>{
+      e.stopPropagation();
+      if(!confirm("¿Eliminar esta conversación?"))return;
+      conversations=conversations.filter(x=>x.id!==c.id);
+      if(currentId===c.id)newChat();
+      saveConversations();
+      renderConversations();
+    };
+
+    row.append(button,remove);
+    list.appendChild(row);
+  });
+}
+
+function openConversation(id){
+  const c=conversations.find(x=>x.id===id);
+  if(!c)return;
+
+  currentId=id;
+  history=[...c.history];
+  personality=c.personality||"normal";
+  updatePersonalityButtons();
+  chatInner.innerHTML="";
+
+  if(!history.length){
+    chatInner.appendChild(createWelcome());
+  }else{
+    history.forEach(item=>addMessage(item.role,item.text));
+  }
+
+  renderConversations();
+  $("sidebar").classList.remove("open");
+}
+
+function updatePersonalityButtons(){
+  $("modeTitle").textContent="Modo "+PERSONALITIES[personality];
+  document.querySelectorAll(".personality").forEach(b=>{
+    b.classList.toggle("active",b.dataset.mode===personality);
+  });
+}
+
+function setPersonality(mode){
+  personality=mode;
+  updatePersonalityButtons();
+  saveCurrent();
+  addMessage("model","Personalidad cambiada a "+PERSONALITIES[mode]+".");
+}
+
+document.querySelectorAll(".personality").forEach(b=>{
+  b.onclick=()=>{
+    setPersonality(b.dataset.mode);
+    $("sidebar").classList.remove("open");
+  };
+});
+
+function addMessage(role,text,actions=true){
+  const welcome=$("welcome");
+  if(welcome)welcome.remove();
+
+  const message=document.createElement("div");
+  message.className="message "+(role==="user"?"user":"assistant");
+
+  const content=document.createElement("div");
+  content.className="message-content";
+
+  const textNode=document.createElement("div");
+  textNode.textContent=text;
+  content.appendChild(textNode);
+
+  if(role==="model"&&actions){
+    const controls=document.createElement("div");
+    controls.className="message-actions";
+
+    const copy=document.createElement("button");
+    copy.textContent="▢ Copiar";
+    copy.onclick=async()=>{
+      try{
+        await navigator.clipboard.writeText(text);
+        copy.textContent="✓ Copiado";
+        setTimeout(()=>copy.textContent="▢ Copiar",1500);
+      }catch{alert("No se pudo copiar el texto.");}
+    };
+
+    const speak=document.createElement("button");
+    speak.textContent="🔊 Escuchar";
+    speak.onclick=()=>{
+      if(!("speechSynthesis" in window))return;
+      speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(text);
+      u.lang="es-ES";
+      speechSynthesis.speak(u);
+    };
+
+    controls.append(copy,speak);
+    content.appendChild(controls);
+  }
+
+  message.appendChild(content);
+  chatInner.appendChild(message);
+  chat.scrollTop=chat.scrollHeight;
+
+  return {message,textNode};
+}
+
+function setTyping(){
+  const result=addMessage("model","",false);
+  const indicator=document.createElement("div");
+  indicator.className="thinking";
+
+  const dot=document.createElement("span");
+  dot.className="thinking-dot";
+
+  const label=document.createElement("span");
+  label.textContent=THINKING[personality]||"Pensando...";
+
+  indicator.append(dot,label);
+  result.textNode.appendChild(indicator);
+  return result;
+}
+
+async function sendMessage(regenerate=false){
+  if(busy)return;
+
+  const message=regenerate?lastUserMessage:input.value.trim();
+  if(!message)return;
+
+  if(!regenerate&&COMMANDS[message.toLowerCase()]){
+    input.value="";
+    setPersonality(COMMANDS[message.toLowerCase()]);
+    return;
+  }
+
+  if(!currentId)createConversation();
+
+  busy=true;
+  send.disabled=true;
+
+  if(!regenerate){
+    input.value="";
+    addMessage("user",message);
+    lastUserMessage=message;
+  }
+
+  const typing=setTyping();
+
+  let requestHistory=[...history];
+  if(regenerate&&requestHistory.length>=2){
+    requestHistory=requestHistory.slice(0,-2);
+  }
+
+  const outgoingMessage=message+(memory.trim()
+    ?"\n\nContexto guardado por el usuario:\n"+memory
+    :"");
+
+  try{
+    const response=await fetch("/api/chat",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        message:outgoingMessage,
+        personality,
+        history:requestHistory
+      }),
+      signal:AbortSignal.timeout(45000)
+    });
+
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||"No se pudo obtener una respuesta.");
+
+    typing.textNode.textContent=data.answer;
+
+    const controls=document.createElement("div");
+    controls.className="message-actions";
+
+    const copy=document.createElement("button");
+    copy.textContent="▢ Copiar";
+    copy.onclick=async()=>{
+      try{
+        await navigator.clipboard.writeText(data.answer);
+        copy.textContent="✓ Copiado";
+        setTimeout(()=>copy.textContent="▢ Copiar",1500);
+      }catch{alert("No se pudo copiar.");}
+    };
+
+    const regenerateButton=document.createElement("button");
+    regenerateButton.textContent="↻ Regenerar";
+    regenerateButton.onclick=()=>sendMessage(true);
+
+    const speak=document.createElement("button");
+    speak.textContent="🔊 Escuchar";
+    speak.onclick=()=>{
+      if(!("speechSynthesis" in window))return;
+      speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(data.answer);
+      u.lang="es-ES";
+      speechSynthesis.speak(u);
+    };
+
+    controls.append(copy,regenerateButton,speak);
+    typing.textNode.parentElement.appendChild(controls);
+
+    history=requestHistory.concat([
+      {role:"user",text:message},
+      {role:"model",text:data.answer}
+    ]);
+
+    const c=conversations.find(x=>x.id===currentId);
+    if(c&&c.history.length===0)c.title=message.slice(0,45);
+
+    saveCurrent();
+
+  }catch(error){
+    typing.textNode.textContent=
+      error.name==="TimeoutError"
+      ?"La solicitud tardó demasiado. Intentá nuevamente."
+      :"Error: "+error.message;
+  }finally{
+    busy=false;
+    send.disabled=false;
+    input.focus();
+    chat.scrollTop=chat.scrollHeight;
+  }
+}
+
+send.onclick=()=>sendMessage();
+
+input.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&!e.shiftKey){
+    e.preventDefault();
+    sendMessage();
+  }
+});
+
+$("newChat").onclick=newChat;
+$("searchChats").oninput=renderConversations;
+
+$("menuButton").onclick=()=>{
+  $("sidebar").classList.toggle("open");
+};
+
+$("themeButton").onclick=()=>{
+  document.body.classList.toggle("light");
+  localStorage.setItem("et_theme",
+    document.body.classList.contains("light")?"light":"dark");
+};
+
+if(localStorage.getItem("et_theme")==="light"){
+  document.body.classList.add("light");
+}
+
+$("settingsButton").onclick=()=>{
+  $("settings").classList.add("open");
+  $("accentColor").value=localStorage.getItem("et_accent")||"#9274ff";
+  $("memoryText").value=memory;
+};
+
+$("memoryButton").onclick=()=>{
+  $("settings").classList.add("open");
+  $("memoryText").value=memory;
+};
+
+$("closeSettings").onclick=()=>{
+  $("settings").classList.remove("open");
+};
+
+$("saveSettings").onclick=()=>{
+  const color=$("accentColor").value;
+  memory=$("memoryText").value;
+
+  document.documentElement.style.setProperty("--accent",color);
+  localStorage.setItem("et_accent",color);
+  localStorage.setItem("et_memory",memory);
+  $("settings").classList.remove("open");
+};
+
+const savedAccent=localStorage.getItem("et_accent");
+if(savedAccent){
+  document.documentElement.style.setProperty("--accent",savedAccent);
+}
+
+// Selección de imágenes: vista previa local.
+$("attachButton").onclick=()=>$("imageInput").click();
+
+$("imageInput").onchange=e=>{
+  attachments=Array.from(e.target.files||[]).slice(0,4);
+  const preview=$("attachmentPreview");
+  preview.innerHTML="";
+
+  attachments.forEach(file=>{
+    const img=document.createElement("img");
+    img.src=URL.createObjectURL(file);
+    img.alt=file.name;
+    preview.appendChild(img);
+  });
+
+  if(attachments.length){
+    alert("Las imágenes están seleccionadas, pero todavía falta conectar su envío a Gemini en el servidor.");
+  }
+};
+
+// Interruptor visual de búsqueda web.
+$("webButton").onclick=()=>{
+  webMode=!webMode;
+  $("webButton").classList.toggle("active",webMode);
+  alert(webMode
+    ?"Modo búsqueda web activado visualmente. Falta conectarlo al servidor."
+    :"Modo búsqueda web desactivado.");
+};
+
+// Dictado por voz.
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+$("voiceButton").onclick=()=>{
+  if(!SpeechRecognition){
+    alert("El dictado por voz no está disponible en este navegador.");
+    return;
+  }
+
+  const recognition=new SpeechRecognition();
+  recognition.lang="es-ES";
+  recognition.interimResults=true;
+  $("voiceButton").classList.add("active");
+
+  recognition.onresult=e=>{
+    let result="";
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      result+=e.results[i][0].transcript;
+    }
+    input.value=result;
+  };
+
+  recognition.onerror=()=>$("voiceButton").classList.remove("active");
+  recognition.onend=()=>$("voiceButton").classList.remove("active");
+  recognition.start();
+};
+
+// Comprobar servidor.
+async function checkStatus(){
+  try{
+    const response=await fetch("/api/status");
+    if(!response.ok)throw new Error();
+    const data=await response.json();
+    $("statusText").textContent=data.configured
+      ?"Sistema disponible":"Falta configurar API Key";
+  }catch{
+    $("statusText").textContent="Servidor desconectado";
   }
 }
 
 checkStatus();
-
-function scrollBottom() {
-  chat.scrollTop = chat.scrollHeight;
-}
-
-function addMessage(role, text) {
-  welcome.style.display = "none";
-
-  const message = document.createElement("div");
-  message.className = "message " + (role === "user" ? "user" : "assistant");
-
-  const avatar = document.createElement("div");
-  avatar.className = "avatar";
-  avatar.textContent = role === "user" ? "Tú" : "✦";
-
-  const content = document.createElement("div");
-  content.className = "message-content";
-
-  const name = document.createElement("span");
-  name.className = "message-name";
-  name.textContent = role === "user" ? "Vos" : "ET AI";
-
-  const textNode = document.createElement("div");
-  textNode.textContent = text;
-
-  content.append(name, textNode);
-  message.append(avatar, content);
-  chatInner.appendChild(message);
-
-  scrollBottom();
-  return message;
-}
-
-function setPersonality(mode) {
-  personality = mode;
-  modeTitle.textContent = "Modo " + names[mode];
-
-  document.querySelectorAll(".personality").forEach(button => {
-    button.classList.toggle("active", button.dataset.mode === mode);
-  });
-
-  addMessage("assistant", "Personalidad cambiada a " + names[mode] + ".");
-}
-
-document.querySelectorAll(".personality").forEach(button => {
-  button.addEventListener("click", () => {
-    setPersonality(button.dataset.mode);
-  });
-});
-
-function newChat() {
-  history = [];
-  chatInner.innerHTML = "";
-  welcome.style.display = "block";
-  chatInner.appendChild(welcome);
-  input.value = "";
-}
-
-document.getElementById("newChat").addEventListener("click", newChat);
-
-async function sendMessage() {
-  const message = input.value.trim();
-
-  if (!message || busy) return;
-
-  const command = {
-    "/normal": "normal",
-    "/gracioso": "gracioso",
-    "/amigable": "amigable",
-    "/creariva": "creativa",
-    "/creativa": "creativa",
-    "/loco": "loco",
-    "/kawai": "kawai"
-  };
-
-  const selectedCommand = command[message.toLowerCase()];
-
-  if (selectedCommand) {
-    input.value = "";
-    setPersonality(selectedCommand);
-    return;
-  }
-
-  busy = true;
-  send.disabled = true;
-  input.value = "";
-
-  addMessage("user", message);
-
-  const typing = addMessage("assistant", "ET AI está pensando...");
-
-  try {
-    const response = await fetch("/api/chat", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        message,
-        personality,
-        history
-      })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || "No se pudo enviar el mensaje.");
-    }
-
-    typing.querySelector(".message-content div").textContent = data.answer;
-
-    history.push(
-      { role: "user", text: message },
-      { role: "model", text: data.answer }
-    );
-
-    history = history.slice(-12);
-
-  } catch (error) {
-    typing.querySelector(".message-content div").textContent =
-      "Error: " + error.message;
-  }
-
-  busy = false;
-  send.disabled = false;
-  input.focus();
-  scrollBottom();
-}
-
-send.addEventListener("click", sendMessage);
-
-input.addEventListener("keydown", event => {
-  if (event.key === "Enter" && !event.shiftKey) {
-    event.preventDefault();
-    sendMessage();
-  }
-});
+renderConversations();
+updatePersonalityButtons();
 </script>
 </body>
 </html>
