@@ -1,14 +1,14 @@
 
 export async function onRequestGet({ env }) {
-  const configured = Boolean(env.GEMINI_API_KEY);
+  const configured = Boolean(env.GROQ_API_KEY);
 
   return new Response(JSON.stringify({
     name: "ET AI",
     online: true,
     configured,
-    model: env.GEMINI_MODEL || "gemini-2.5-flash"
+    provider: "Groq",
+    model: env.GROQ_MODEL || "openai/gpt-oss-120b"
   }), {
-    status: 200,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store"
