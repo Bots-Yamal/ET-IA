@@ -18,7 +18,6 @@
   --accent:#9274ff;
   --border:rgba(255,255,255,.09);
 }
-
 *{box-sizing:border-box}
 body{
   margin:0;height:100dvh;overflow:hidden;
@@ -27,12 +26,9 @@ body{
 }
 button,input,textarea{font:inherit}
 button{cursor:pointer}
-
 .app{display:flex;height:100dvh}
-
 .sidebar{
-  width:270px;flex-shrink:0;
-  background:var(--sidebar);
+  width:270px;flex-shrink:0;background:var(--sidebar);
   border-right:1px solid var(--border);
   display:flex;flex-direction:column;
   padding:18px 13px;gap:15px;z-index:5;
@@ -61,8 +57,7 @@ button{cursor:pointer}
 }
 .section-title{
   color:var(--muted);font-size:10px;
-  letter-spacing:1.4px;font-weight:800;
-  margin:5px 7px;
+  letter-spacing:1.4px;font-weight:800;margin:5px 7px;
 }
 .personality-list{
   display:grid;grid-template-columns:1fr 1fr;gap:6px;
@@ -82,8 +77,8 @@ button{cursor:pointer}
 .history-item{
   display:flex;align-items:center;width:100%;
   padding:10px;border:0;background:transparent;
-  color:var(--muted);text-align:left;
-  border-radius:9px;font-size:12px;
+  color:var(--muted);text-align:left;border-radius:9px;
+  font-size:12px;min-width:0;
 }
 .history-item span{
   overflow:hidden;text-overflow:ellipsis;
@@ -105,13 +100,11 @@ button{cursor:pointer}
   border-top:1px solid var(--border);
   padding-top:12px;display:grid;gap:6px;
 }
-
 .main{min-width:0;flex:1;display:flex;flex-direction:column}
 .topbar{
-  height:62px;flex-shrink:0;
-  border-bottom:1px solid var(--border);
-  display:flex;align-items:center;
-  justify-content:space-between;padding:0 22px;gap:12px;
+  height:62px;flex-shrink:0;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 22px;gap:12px;
 }
 .top-left,.top-right{display:flex;align-items:center;gap:12px}
 .top-title{font-weight:750}
@@ -122,19 +115,16 @@ button{cursor:pointer}
 .dot{width:8px;height:8px;border-radius:50%;background:#50d69a}
 .icon-button{
   background:var(--panel2);color:var(--text);
-  border:1px solid var(--border);
-  border-radius:10px;padding:9px 11px;
+  border:1px solid var(--border);border-radius:10px;
+  padding:9px 11px;
 }
 .mobile-menu,.mobile-brand{display:none}
-
 .chat{flex:1;overflow-y:auto;padding:30px 18px}
 .chat-inner{
   max-width:780px;margin:auto;
   display:flex;flex-direction:column;gap:18px;
 }
-.welcome{
-  text-align:center;margin:auto;padding:40px 10px;
-}
+.welcome{text-align:center;margin:auto;padding:40px 10px}
 .welcome-icon{
   width:76px;height:76px;border-radius:25px;
   display:grid;place-items:center;margin:0 auto 22px;
@@ -148,16 +138,14 @@ button{cursor:pointer}
 }
 .welcome p{color:var(--muted);font-size:14px}
 .suggestions{
-  display:flex;flex-wrap:wrap;
-  justify-content:center;gap:8px;margin-top:25px;
+  display:flex;flex-wrap:wrap;justify-content:center;
+  gap:8px;margin-top:25px;
 }
 .suggestion{
   background:var(--panel);border:1px solid var(--border);
   color:var(--text);padding:10px 13px;
   border-radius:12px;font-size:12px;
 }
-
-/* Conversación: usuario derecha, ET AI izquierda */
 .message{
   display:flex;width:100%;margin:5px 0 17px;
   animation:appear .2s ease;
@@ -166,14 +154,12 @@ button{cursor:pointer}
 .message.assistant{justify-content:flex-start}
 .avatar{display:none!important}
 .message-content{
-  max-width:85%;min-width:0;
-  padding:13px 17px;border-radius:17px;
-  line-height:1.75;font-size:14px;
+  max-width:85%;min-width:0;padding:13px 17px;
+  border-radius:17px;line-height:1.75;font-size:14px;
   overflow-wrap:anywhere;white-space:pre-wrap;
 }
 .message.user .message-content{
-  background:var(--panel2);
-  border:1px solid var(--border);
+  background:var(--panel2);border:1px solid var(--border);
   border-bottom-right-radius:5px;
 }
 .message.assistant .message-content{
@@ -185,9 +171,9 @@ button{cursor:pointer}
   display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;
 }
 .message-actions button{
-  border:1px solid var(--border);
-  background:var(--panel);color:var(--muted);
-  border-radius:8px;padding:6px 9px;font-size:11px;
+  border:1px solid var(--border);background:var(--panel);
+  color:var(--muted);border-radius:8px;padding:6px 9px;
+  font-size:11px;
 }
 .message-actions button:hover{
   color:var(--text);border-color:var(--accent);
@@ -202,25 +188,20 @@ button{cursor:pointer}
 }
 .thinking-dot{
   width:7px;height:7px;border-radius:50%;
-  background:var(--accent);
-  animation:pulse 1s infinite alternate;
+  background:var(--accent);animation:pulse 1s infinite alternate;
 }
 @keyframes pulse{
   from{opacity:.3;transform:scale(.7)}
   to{opacity:1;transform:scale(1.2)}
 }
-
 .composer-area{padding:12px 18px 20px}
 .composer{
-  max-width:780px;margin:auto;
-  border:1px solid var(--border);
-  background:var(--panel);
-  border-radius:18px;padding:12px;
+  max-width:780px;margin:auto;border:1px solid var(--border);
+  background:var(--panel);border-radius:18px;padding:12px;
 }
 .composer textarea{
-  display:block;width:100%;min-height:50px;
-  max-height:140px;resize:none;
-  background:transparent;border:0;outline:0;
+  display:block;width:100%;min-height:50px;max-height:140px;
+  resize:none;background:transparent;border:0;outline:0;
   color:var(--text);padding:8px;font-size:14px;
 }
 .composer-bottom{
@@ -229,17 +210,15 @@ button{cursor:pointer}
 }
 .tools{display:flex;align-items:center;gap:5px}
 .tool-button{
-  border:1px solid var(--border);
-  background:var(--panel2);color:var(--muted);
-  border-radius:9px;padding:9px 11px;
+  border:1px solid var(--border);background:var(--panel2);
+  color:var(--muted);border-radius:9px;padding:9px 11px;
 }
 .tool-button.active{color:var(--accent);border-color:var(--accent)}
 .send{
-  width:41px;height:41px;border:0;
-  border-radius:12px;background:var(--accent);
-  color:white;font-size:21px;
+  width:41px;height:41px;border:0;border-radius:12px;
+  background:var(--accent);color:white;font-size:21px;
 }
-.send:disabled{opacity:.5}
+.send:disabled{opacity:.5;cursor:not-allowed}
 .hint{color:var(--muted);font-size:10px}
 .attachment-preview{
   display:flex;gap:8px;overflow-x:auto;padding:5px;
@@ -247,11 +226,9 @@ button{cursor:pointer}
 .attachment-preview img{
   width:65px;height:65px;object-fit:cover;border-radius:9px;
 }
-
 .settings{
-  position:fixed;inset:0;background:#0009;
-  display:none;align-items:center;justify-content:center;
-  z-index:20;padding:18px;
+  position:fixed;inset:0;background:#0009;display:none;
+  align-items:center;justify-content:center;z-index:20;padding:18px;
 }
 .settings.open{display:flex}
 .settings-card{
@@ -264,36 +241,25 @@ button{cursor:pointer}
   font-size:13px;color:var(--muted);
 }
 .settings-card input,.settings-card textarea{
-  width:100%;background:var(--bg);
-  border:1px solid var(--border);color:var(--text);
-  padding:11px;border-radius:9px;
+  width:100%;background:var(--bg);border:1px solid var(--border);
+  color:var(--text);padding:11px;border-radius:9px;
 }
+.settings-card input[type=color]{height:45px;padding:4px}
 .settings-card textarea{resize:vertical;min-height:75px}
-.settings-actions{
-  display:flex;justify-content:flex-end;
-  gap:8px;margin-top:15px;
-}
-.primary,.secondary{
-  border-radius:9px;padding:10px 15px;
-}
+.settings-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
+.primary,.secondary{border-radius:9px;padding:10px 15px}
 .primary{border:0;background:var(--accent);color:white}
-.secondary{
-  border:1px solid var(--border);
-  background:var(--panel2);color:var(--text);
-}
-
+.secondary{border:1px solid var(--border);background:var(--panel2);color:var(--text)}
 body.light{
   --bg:#f4f5fa;--sidebar:#fff;--panel:#fff;
   --panel2:#eceef5;--text:#202235;
   --muted:#73778c;--border:rgba(20,20,40,.12);
 }
-
 @media(max-width:700px){
   .sidebar{
     position:fixed;top:0;bottom:0;left:0;
-    transform:translateX(-105%);
-    transition:transform .2s ease;width:280px;
-    box-shadow:15px 0 50px #0007;
+    transform:translateX(-105%);transition:transform .2s ease;
+    width:280px;box-shadow:15px 0 50px #0007;
   }
   .sidebar.open{transform:translateX(0)}
   .mobile-menu,.mobile-brand{display:block}
@@ -323,7 +289,7 @@ body.light{
 
   <div>
     <div class="section-title">PERSONALIDADES</div>
-    <div class="personality-list" id="personalityList">
+    <div class="personality-list">
       <button class="personality active" data-mode="normal">◉ Normal</button>
       <button class="personality" data-mode="gracioso">✧ Gracioso</button>
       <button class="personality" data-mode="amigable">♡ Amigable</button>
@@ -453,7 +419,6 @@ const COMMANDS = {
   "/normal":"normal",
   "/gracioso":"gracioso",
   "/amigable":"amigable",
-  "/creariva":"creativa",
   "/creativa":"creativa",
   "/loco":"loco",
   "/kawai":"kawai",
@@ -466,7 +431,14 @@ const COMMANDS = {
 };
 
 let personality="normal";
-let conversations=JSON.parse(localStorage.getItem("et_conversations")||"[]");
+let conversations=[];
+try{
+  conversations=JSON.parse(localStorage.getItem("et_conversations")||"[]");
+  if(!Array.isArray(conversations))conversations=[];
+}catch{
+  conversations=[];
+}
+
 let currentId=null;
 let history=[];
 let busy=false;
@@ -552,34 +524,37 @@ function renderConversations(){
   const search=$("searchChats").value.toLowerCase();
   list.innerHTML="";
 
-  conversations.filter(c=>c.title.toLowerCase().includes(search)).forEach(c=>{
-    const row=document.createElement("div");
-    row.className="history-row";
+  conversations
+    .filter(c=>(c.title||"").toLowerCase().includes(search))
+    .sort((a,b)=>(b.updated||0)-(a.updated||0))
+    .forEach(c=>{
+      const row=document.createElement("div");
+      row.className="history-row";
 
-    const button=document.createElement("button");
-    button.className="history-item"+(c.id===currentId?" active":"");
+      const button=document.createElement("button");
+      button.className="history-item"+(c.id===currentId?" active":"");
 
-    const label=document.createElement("span");
-    label.textContent=c.title;
-    button.appendChild(label);
-    button.onclick=()=>openConversation(c.id);
+      const label=document.createElement("span");
+      label.textContent=c.title||"Conversación";
+      button.appendChild(label);
+      button.onclick=()=>openConversation(c.id);
 
-    const remove=document.createElement("button");
-    remove.className="delete-chat";
-    remove.textContent="×";
-    remove.title="Eliminar conversación";
-    remove.onclick=e=>{
-      e.stopPropagation();
-      if(!confirm("¿Eliminar esta conversación?"))return;
-      conversations=conversations.filter(x=>x.id!==c.id);
-      if(currentId===c.id)newChat();
-      saveConversations();
-      renderConversations();
-    };
+      const remove=document.createElement("button");
+      remove.className="delete-chat";
+      remove.textContent="×";
+      remove.title="Eliminar conversación";
+      remove.onclick=e=>{
+        e.stopPropagation();
+        if(!confirm("¿Eliminar esta conversación?"))return;
+        conversations=conversations.filter(x=>x.id!==c.id);
+        if(currentId===c.id)newChat();
+        saveConversations();
+        renderConversations();
+      };
 
-    row.append(button,remove);
-    list.appendChild(row);
-  });
+      row.append(button,remove);
+      list.appendChild(row);
+    });
 }
 
 function openConversation(id){
@@ -587,8 +562,17 @@ function openConversation(id){
   if(!c)return;
 
   currentId=id;
-  history=[...c.history];
+  history=Array.isArray(c.history)?[...c.history]:[];
   personality=c.personality||"normal";
+  lastUserMessage="";
+
+  for(let i=history.length-1;i>=0;i--){
+    if(history[i].role==="user"){
+      lastUserMessage=history[i].text;
+      break;
+    }
+  }
+
   updatePersonalityButtons();
   chatInner.innerHTML="";
 
@@ -648,7 +632,9 @@ function addMessage(role,text,actions=true){
         await navigator.clipboard.writeText(text);
         copy.textContent="✓ Copiado";
         setTimeout(()=>copy.textContent="▢ Copiar",1500);
-      }catch{alert("No se pudo copiar el texto.");}
+      }catch{
+        alert("No se pudo copiar el texto.");
+      }
     };
 
     const speak=document.createElement("button");
@@ -714,6 +700,7 @@ async function sendMessage(regenerate=false){
   const typing=setTyping();
 
   let requestHistory=[...history];
+
   if(regenerate&&requestHistory.length>=2){
     requestHistory=requestHistory.slice(0,-2);
   }
@@ -731,11 +718,23 @@ async function sendMessage(regenerate=false){
         personality,
         history:requestHistory
       }),
-      signal:AbortSignal.timeout(45000)
+      signal:AbortSignal.timeout(50000)
     });
 
-    const data=await response.json();
-    if(!response.ok)throw new Error(data.error||"No se pudo obtener una respuesta.");
+    let data;
+    try{
+      data=await response.json();
+    }catch{
+      throw new Error("El servidor devolvió una respuesta inválida.");
+    }
+
+    if(!response.ok){
+      throw new Error(data.error||"No se pudo obtener una respuesta.");
+    }
+
+    if(!data.answer){
+      throw new Error("Gemini no devolvió una respuesta.");
+    }
 
     typing.textNode.textContent=data.answer;
 
@@ -749,7 +748,9 @@ async function sendMessage(regenerate=false){
         await navigator.clipboard.writeText(data.answer);
         copy.textContent="✓ Copiado";
         setTimeout(()=>copy.textContent="▢ Copiar",1500);
-      }catch{alert("No se pudo copiar.");}
+      }catch{
+        alert("No se pudo copiar.");
+      }
     };
 
     const regenerateButton=document.createElement("button");
@@ -775,15 +776,15 @@ async function sendMessage(regenerate=false){
     ]);
 
     const c=conversations.find(x=>x.id===currentId);
-    if(c&&c.history.length===0)c.title=message.slice(0,45);
+    if(c&&(!c.history||c.history.length===0)){
+      c.title=message.slice(0,45);
+    }
 
     saveCurrent();
 
   }catch(error){
     typing.textNode.textContent=
-      error.name==="TimeoutError"
-      ?"La solicitud tardó demasiado. Intentá nuevamente."
-      :"Error: "+error.message;
+      "Error: "+(error.message||"No se pudo conectar con ET AI.");
   }finally{
     busy=false;
     send.disabled=false;
@@ -810,8 +811,10 @@ $("menuButton").onclick=()=>{
 
 $("themeButton").onclick=()=>{
   document.body.classList.toggle("light");
-  localStorage.setItem("et_theme",
-    document.body.classList.contains("light")?"light":"dark");
+  localStorage.setItem(
+    "et_theme",
+    document.body.classList.contains("light")?"light":"dark"
+  );
 };
 
 if(localStorage.getItem("et_theme")==="light"){
@@ -833,6 +836,12 @@ $("closeSettings").onclick=()=>{
   $("settings").classList.remove("open");
 };
 
+$("settings").onclick=e=>{
+  if(e.target===$("settings")){
+    $("settings").classList.remove("open");
+  }
+};
+
 $("saveSettings").onclick=()=>{
   const color=$("accentColor").value;
   memory=$("memoryText").value;
@@ -848,7 +857,8 @@ if(savedAccent){
   document.documentElement.style.setProperty("--accent",savedAccent);
 }
 
-// Selección de imágenes: vista previa local.
+// Adjuntar imágenes: vista previa.
+// El envío real requiere integración adicional en el backend.
 $("attachButton").onclick=()=>$("imageInput").click();
 
 $("imageInput").onchange=e=>{
@@ -864,11 +874,12 @@ $("imageInput").onchange=e=>{
   });
 
   if(attachments.length){
-    alert("Las imágenes están seleccionadas, pero todavía falta conectar su envío a Gemini en el servidor.");
+    alert("Las imágenes están seleccionadas, pero todavía falta conectar su envío a Gemini.");
   }
 };
 
 // Interruptor visual de búsqueda web.
+// Todavía no realiza búsquedas reales.
 $("webButton").onclick=()=>{
   webMode=!webMode;
   $("webButton").classList.toggle("active",webMode);
@@ -878,7 +889,8 @@ $("webButton").onclick=()=>{
 };
 
 // Dictado por voz.
-const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+const SpeechRecognition=
+  window.SpeechRecognition||window.webkitSpeechRecognition;
 
 $("voiceButton").onclick=()=>{
   if(!SpeechRecognition){
@@ -899,8 +911,14 @@ $("voiceButton").onclick=()=>{
     input.value=result;
   };
 
-  recognition.onerror=()=>$("voiceButton").classList.remove("active");
-  recognition.onend=()=>$("voiceButton").classList.remove("active");
+  recognition.onerror=()=>{
+    $("voiceButton").classList.remove("active");
+  };
+
+  recognition.onend=()=>{
+    $("voiceButton").classList.remove("active");
+  };
+
   recognition.start();
 };
 
@@ -909,9 +927,17 @@ async function checkStatus(){
   try{
     const response=await fetch("/api/status");
     if(!response.ok)throw new Error();
+
     const data=await response.json();
+
     $("statusText").textContent=data.configured
-      ?"Sistema disponible":"Falta configurar API Key";
+      ?"Sistema disponible"
+      :"Falta configurar API Key";
+
+    $("statusText").style.color=data.configured
+      ?"var(--muted)"
+      :"#e5a34b";
+
   }catch{
     $("statusText").textContent="Servidor desconectado";
   }
