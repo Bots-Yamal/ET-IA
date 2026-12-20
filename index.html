@@ -1,0 +1,571 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090a10">
+<title>ET AI — Tu inteligencia artificial</title>
+
+<style>
+:root {
+  --bg: #090a10;
+  --panel: #11131d;
+  --panel2: #171a27;
+  --text: #f5f5fa;
+  --muted: #85899d;
+  --accent: #9274ff;
+  --border: rgba(255,255,255,.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+button, textarea {
+  font: inherit;
+}
+
+.app {
+  height: 100dvh;
+  display: flex;
+}
+
+.sidebar {
+  width: 250px;
+  background: #0d0f17;
+  border-right: 1px solid var(--border);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -.7px;
+}
+
+.logo-icon {
+  width: 39px;
+  height: 39px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,#aa8cff,#6544dc);
+  font-size: 19px;
+  box-shadow: 0 5px 25px #8060ff35;
+}
+
+.new-chat {
+  border: 1px solid var(--border);
+  color: white;
+  background: var(--panel2);
+  padding: 13px;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.side-label {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1.4px;
+  font-weight: 700;
+}
+
+.personality-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.personality {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #c5c7d5;
+  padding: 11px;
+  border-radius: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.personality.active {
+  background: #9274ff19;
+  border-color: #9274ff55;
+  color: white;
+}
+
+.side-bottom {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  height: 66px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+}
+
+.top-title {
+  font-weight: 700;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #a6a9ba;
+  font-size: 12px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  background: #57d69a;
+  border-radius: 50%;
+}
+
+.chat {
+  flex: 1;
+  overflow-y: auto;
+  padding: 30px 18px 20px;
+}
+
+.chat-inner {
+  max-width: 760px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.welcome {
+  text-align: center;
+  margin: auto 0;
+  padding: 35px 10px;
+}
+
+.welcome-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 23px;
+  background: linear-gradient(135deg,#aa8cff,#6544dc);
+  display: grid;
+  place-items: center;
+  font-size: 31px;
+  margin: 0 auto 22px;
+  box-shadow: 0 10px 50px #9274ff35;
+}
+
+.welcome h1 {
+  font-size: clamp(27px,5vw,38px);
+  margin: 0 0 10px;
+  letter-spacing: -1.5px;
+}
+
+.welcome p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.message {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  animation: appear .2s ease;
+}
+
+@keyframes appear {
+  from {opacity:0; transform:translateY(7px)}
+  to {opacity:1; transform:translateY(0)}
+}
+
+.avatar {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--panel2);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+}
+
+.message.user .avatar {
+  background: #29213f;
+}
+
+.message-content {
+  min-width: 0;
+  padding-top: 6px;
+  line-height: 1.7;
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message-name {
+  display: block;
+  font-weight: 700;
+  font-size: 12px;
+  margin-bottom: 5px;
+  color: #c3b2ff;
+}
+
+.message.user .message-name {
+  color: #b7bdcf;
+}
+
+.composer-area {
+  padding: 12px 18px 20px;
+}
+
+.composer {
+  max-width: 760px;
+  margin: auto;
+  background: var(--panel);
+  border: 1px solid #292c3d;
+  border-radius: 17px;
+  padding: 12px;
+  box-shadow: 0 12px 50px #0005;
+}
+
+.composer textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  resize: none;
+  min-height: 48px;
+  max-height: 130px;
+  padding: 7px;
+  font-size: 14px;
+}
+
+.composer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hint {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.send {
+  border: 0;
+  border-radius: 11px;
+  background: var(--accent);
+  color: white;
+  width: 39px;
+  height: 39px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.send:disabled {
+  opacity: .5;
+}
+
+.mobile-logo {
+  display: none;
+}
+
+.typing {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media(max-width:700px) {
+  .sidebar {
+    display: none;
+  }
+
+  .mobile-logo {
+    display: block;
+    font-weight: 800;
+  }
+
+  .topbar {
+    height: 58px;
+    padding: 0 16px;
+  }
+
+  .chat {
+    padding: 20px 15px;
+  }
+
+  .composer-area {
+    padding: 10px 12px max(12px, env(safe-area-inset-bottom));
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">✦</div>
+      ET AI
+    </div>
+
+    <button class="new-chat" id="newChat">＋ Nueva conversación</button>
+
+    <div class="side-label">PERSONALIDADES</div>
+
+    <div class="personality-list">
+      <button class="personality active" data-mode="normal">◉ Normal</button>
+      <button class="personality" data-mode="gracioso">✧ Gracioso</button>
+      <button class="personality" data-mode="amigable">♡ Amigable</button>
+      <button class="personality" data-mode="creativa">✦ Creativa</button>
+      <button class="personality" data-mode="loco">⚡ Loco</button>
+      <button class="personality" data-mode="kawai">♡ Kawai</button>
+    </div>
+
+    <div class="side-bottom">
+      ET AI V1.0<br>
+      Inteligencia artificial impulsada por Gemini.
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="mobile-logo">✦ ET AI</div>
+      <div class="top-title" id="modeTitle">Modo Normal</div>
+      <div class="status">
+        <span class="dot"></span>
+        <span id="statusText">Conectando...</span>
+      </div>
+    </header>
+
+    <section class="chat" id="chat">
+      <div class="chat-inner" id="chatInner">
+
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon">✦</div>
+          <h1>¿En qué puedo ayudarte?</h1>
+          <p>Soy ET AI. Tu inteligencia artificial, a tu manera.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="composer-area">
+      <div class="composer">
+        <textarea id="input" placeholder="Preguntale algo a ET AI..." rows="2"></textarea>
+
+        <div class="composer-bottom">
+          <span class="hint">Enter para enviar · Shift + Enter para saltar línea</span>
+          <button class="send" id="send">↑</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const input = document.getElementById("input");
+const send = document.getElementById("send");
+const chat = document.getElementById("chat");
+const chatInner = document.getElementById("chatInner");
+const welcome = document.getElementById("welcome");
+const statusText = document.getElementById("statusText");
+const modeTitle = document.getElementById("modeTitle");
+
+let personality = "normal";
+let history = [];
+let busy = false;
+
+const names = {
+  normal: "Normal",
+  gracioso: "Gracioso",
+  amigable: "Amigable",
+  creativa: "Creativa",
+  loco: "Loco",
+  kawai: "Kawai"
+};
+
+async function checkStatus() {
+  try {
+    const response = await fetch("/api/status");
+    if (!response.ok) throw new Error();
+
+    statusText.textContent = "Sistema disponible";
+  } catch {
+    statusText.textContent = "Servidor desconectado";
+  }
+}
+
+checkStatus();
+
+function scrollBottom() {
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function addMessage(role, text) {
+  welcome.style.display = "none";
+
+  const message = document.createElement("div");
+  message.className = "message " + (role === "user" ? "user" : "assistant");
+
+  const avatar = document.createElement("div");
+  avatar.className = "avatar";
+  avatar.textContent = role === "user" ? "Tú" : "✦";
+
+  const content = document.createElement("div");
+  content.className = "message-content";
+
+  const name = document.createElement("span");
+  name.className = "message-name";
+  name.textContent = role === "user" ? "Vos" : "ET AI";
+
+  const textNode = document.createElement("div");
+  textNode.textContent = text;
+
+  content.append(name, textNode);
+  message.append(avatar, content);
+  chatInner.appendChild(message);
+
+  scrollBottom();
+  return message;
+}
+
+function setPersonality(mode) {
+  personality = mode;
+  modeTitle.textContent = "Modo " + names[mode];
+
+  document.querySelectorAll(".personality").forEach(button => {
+    button.classList.toggle("active", button.dataset.mode === mode);
+  });
+
+  addMessage("assistant", "Personalidad cambiada a " + names[mode] + ".");
+}
+
+document.querySelectorAll(".personality").forEach(button => {
+  button.addEventListener("click", () => {
+    setPersonality(button.dataset.mode);
+  });
+});
+
+function newChat() {
+  history = [];
+  chatInner.innerHTML = "";
+  welcome.style.display = "block";
+  chatInner.appendChild(welcome);
+  input.value = "";
+}
+
+document.getElementById("newChat").addEventListener("click", newChat);
+
+async function sendMessage() {
+  const message = input.value.trim();
+
+  if (!message || busy) return;
+
+  const command = {
+    "/normal": "normal",
+    "/gracioso": "gracioso",
+    "/amigable": "amigable",
+    "/creariva": "creativa",
+    "/creativa": "creativa",
+    "/loco": "loco",
+    "/kawai": "kawai"
+  };
+
+  const selectedCommand = command[message.toLowerCase()];
+
+  if (selectedCommand) {
+    input.value = "";
+    setPersonality(selectedCommand);
+    return;
+  }
+
+  busy = true;
+  send.disabled = true;
+  input.value = "";
+
+  addMessage("user", message);
+
+  const typing = addMessage("assistant", "ET AI está pensando...");
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message,
+        personality,
+        history
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "No se pudo enviar el mensaje.");
+    }
+
+    typing.querySelector(".message-content div").textContent = data.answer;
+
+    history.push(
+      { role: "user", text: message },
+      { role: "model", text: data.answer }
+    );
+
+    history = history.slice(-12);
+
+  } catch (error) {
+    typing.querySelector(".message-content div").textContent =
+      "Error: " + error.message;
+  }
+
+  busy = false;
+  send.disabled = false;
+  input.focus();
+  scrollBottom();
+}
+
+send.addEventListener("click", sendMessage);
+
+input.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage();
+  }
+});
+</script>
+</body>
+</html>
