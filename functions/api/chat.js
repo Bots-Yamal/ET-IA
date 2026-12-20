@@ -14,6 +14,8 @@ const PERSONALITIES = {
   traductor: "Sos ET AI especializado en traducción. Conservá significado, contexto y tono."
 };
 
+const RETRYABLE = [408, 429, 500, 502, 503, 504];
+
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -23,8 +25,6 @@ function json(data, status = 200) {
     }
   });
 }
-
-const RETRYABLE = [408, 429, 500, 502, 503, 504];
 
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -105,7 +105,6 @@ export async function onRequestPost({ request, env }) {
 
     let lastError = null;
 
-    // Tres intentos como máximo.
     for (let attempt = 0; attempt < 3; attempt++) {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 12000);
@@ -123,17 +122,17 @@ export async function onRequestPost({ request, env }) {
         const result = await response.json();
 
         if (!response.ok) {
-          const message =
+          const errorMessage =
             result?.error?.message || "Gemini rechazó la solicitud.";
 
           lastError = {
             status: response.status,
-            message
+            message: errorMessage
           };
 
           if (!RETRYABLE.includes(response.status)) {
             return json({
-              error: "Error de Gemini: " + message
+              error: "Error de Gemini: " + errorMessage
             }, response.status);
           }
 
@@ -174,6 +173,7 @@ export async function onRequestPost({ request, env }) {
           await wait(1000 * Math.pow(2, attempt));
           continue;
         }
+
       } finally {
         clearTimeout(timeout);
       }
@@ -188,7 +188,8 @@ export async function onRequestPost({ request, env }) {
 
   } catch (error) {
     return json({
-      error: "Error interno: " + (error.message || "No se pudo procesar la solicitud.")
+      error: "Error interno: " +
+        (error.message || "No se pudo procesar la solicitud.")
     }, 500);
   }
 }
